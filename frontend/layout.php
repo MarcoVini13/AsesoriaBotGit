@@ -1,0 +1,7 @@
+<?php
+function portalTop(string $title,string $name,string $role,string $active,array $nav): void { ?>
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= escape($title) ?> · PoliAsesor</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="portal.css"></head><body>
+<header><strong>UPSLP</strong><span>Portal de Asesorías Académicas</span><span class="identity"><?= escape($name) ?> · <?= escape($role) ?></span></header>
+<div class="shell"><aside><nav aria-label="Menú principal"><p class="eyebrow">ESPACIO <?= escape(mb_strtoupper($role)) ?></p><?php foreach($nav as $key=>$label): ?><a <?= $key===$active?'aria-current="page"':'' ?> href="?seccion=<?= escape($key) ?>"><?= escape($label) ?></a><?php endforeach; ?></nav><div class="sidefoot"><div class="info"><strong>PoliAsesor</strong><p>Gestión de asesorías académicas · UPSLP</p></div><form action="salir.php" method="post"><input type="hidden" name="csrf" value="<?= escape($_SESSION['csrf']) ?>"><button class="logout">Cerrar sesión</button></form></div></aside>
+<main><p class="eyebrow"><?= escape($role) ?> / <?= escape($title) ?></p><h1><?= escape($title) ?></h1><p class="subtitle">Gestiona la información de las asesorías académicas.</p><?php }
+function portalBottom(): void { ?><footer>UPSLP / PoliAsesor</footer></main></div></body></html><?php }
