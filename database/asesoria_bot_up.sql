@@ -183,5 +183,3 @@ COMMIT;
 -- Revisamos que los cupos disponibles sean 0, 3, 1 y 2.
 SELECT id_horario, cupo_maximo, cupo_disponible, estado
 FROM v_horarios_disponibilidad ORDER BY id_horario;
-
--

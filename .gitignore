@@ -1,0 +1,6 @@
+/config.php
+/database/Pass.txt
+.env
+.env.*
+!.env.example
+*.log
