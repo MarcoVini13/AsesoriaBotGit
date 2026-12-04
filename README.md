@@ -1,101 +1,171 @@
-# PoliAsesor (AsesoríaBot UP)
+# PoliAsesor (AsesoríaBot UP) — v1.0
 
-Proyecto integrador de la Universidad Politécnica de San Luis Potosí. El objetivo es facilitar la organización de asesorías académicas mediante un portal web y un bot de Telegram.
+Proyecto integrador de la Universidad Politécnica de San Luis Potosí.
 
-## Primer avance — 27 de noviembre de 2026
+PoliAsesor es un sistema que facilita la organización de asesorías académicas mediante una plataforma web y un bot de Telegram. Su objetivo es mejorar la comunicación entre alumnos y asesores, facilitar la reserva de citas y mantener un control de los horarios disponibles.
 
-En esta versión se cuenta con una base de datos con registros de prueba, inicio y cierre de sesión para los tres roles del sistema y un bot que responde a los comandos básicos. El prototipo está alojado en Alwaysdata.
+## Acceso al sistema
 
-## Demostración del prototipo
+- Portal web: https://poliasesor.alwaysdata.net
+- Bot de Telegram: https://t.me/PoliAsesor_bot
+- Documentación: [Entregables E1–E12](./docs/)
+- Base de datos: [Script SQL](./database/Script.sql)
 
-- **Portal web:** [poliasesor.alwaysdata.net](https://poliasesor.alwaysdata.net)
-- **Bot de Telegram:** [@PoliAsesor_bot](https://t.me/PoliAsesor_bot)
-- **Documentación y evidencias:** [carpeta docs](./docs/)
+El sistema está alojado en Alwaysdata, por lo que no es necesario instalar programas para utilizar la versión publicada.
 
-No es necesario instalar ningún programa para probar el portal. Basta con un navegador y conexión a Internet.
+## Funcionalidades
 
-### Inicio de sesión
+### Alumno
 
-| Rol | Correo de prueba | Matrícula |
-| --- | --- | --- |
+- Registro e inicio de sesión.
+- Consulta de materias, asesores y horarios disponibles.
+- Reserva y cancelación de asesorías.
+- Consulta de citas.
+- Vinculación de cuenta con Telegram.
+- Recepción de avisos y recordatorios.
+
+### Asesor
+
+- Inicio de sesión.
+- Publicación y edición de horarios.
+- Administración de disponibilidad y cupos.
+- Consulta de agenda diaria y semanal.
+- Cancelación de horarios.
+- Registro de asistencia.
+
+### Administrador
+
+- Administración de usuarios y asesores.
+- Gestión de materias.
+- Asignación de materias a asesores.
+- Consulta de reportes y seguimiento de asesorías.
+
+## Bot de Telegram
+
+El bot comparte la misma base de datos que la plataforma web, permitiendo consultar y gestionar asesorías desde Telegram.
+
+| Comando | Función |
+|---|---|
+| /start | Iniciar el bot. |
+| /ayuda | Consultar los comandos disponibles. |
+| /vincular CÓDIGO | Vincular la cuenta del portal. |
+| /materias | Consultar materias disponibles. |
+| /horarios | Consultar horarios. |
+| /reservar | Reservar una asesoría. |
+| /miscitas | Consultar citas o agenda. |
+| /cancelar | Cancelar una cita. |
+
+También cuenta con avisos y recordatorios automáticos mediante una tarea programada en el servidor.
+
+## Tecnologías utilizadas
+
+- HTML5 y CSS3.
+- PHP 8.x.
+- MariaDB y SQL.
+- PDO.
+- Telegram Bot API.
+- Alwaysdata.
+- Figma.
+- Git y GitHub.
+- Visual Studio Code.
+
+## Estructura del repositorio
+
+- `backend/`: lógica del sistema, conexión a la base de datos y seguridad.
+- `frontend/`: interfaces web y acceso a las funcionalidades.
+- `bot/`: comandos, webhook y funciones de Telegram.
+- `database/`: script SQL y datos de prueba.
+- `docs/`: documentación y evidencias del proyecto.
+- `config.example.php`: plantilla de configuración.
+- `.gitignore`: exclusión de archivos privados.
+- `README.md`: información general del proyecto.
+
+## Instalación local
+
+Para ejecutar una copia independiente del sistema se necesita PHP 8.x, MariaDB o MySQL y la extensión PDO MySQL. Se puede utilizar XAMPP.
+
+1. Clonar el repositorio:
+
+   `git clone https://github.com/MarcoVini13/AsesoriaBotGit.git`
+
+2. Entrar a la carpeta del proyecto:
+
+   `cd AsesoriaBotGit`
+
+3. Crear una base de datos local e importar el archivo `database/Script.sql`. Revisar el nombre de la base de datos y los permisos antes de importar.
+
+4. Copiar el archivo `config.example.php` y renombrar la copia como `config.php`.
+
+5. Configurar los datos de conexión:
+
+   - db_host
+   - db_port
+   - db_name
+   - db_user
+   - db_password
+
+6. Para pruebas locales mediante HTTP, establecer `cookie_secure` en `false`.
+
+7. Desde la raíz del proyecto, ejecutar:
+
+   `php -S 127.0.0.1:8080 -t frontend`
+
+8. Abrir http://127.0.0.1:8080 desde el navegador.
+
+Para configurar una instancia independiente del bot se necesita un token generado mediante BotFather, un secreto de webhook y una dirección HTTPS pública. También se debe configurar el webhook y la tarea programada de recordatorios.
+
+No es necesario realizar estos pasos para utilizar la versión alojada en Alwaysdata.
+
+## Cuentas de prueba
+
+El sistema cuenta con usuarios de demostración para los tres roles.
+
+| Rol | Correo | Matrícula |
+|---|---|---|
 | Administrador | admin@example.com | ADM001 |
 | Asesor | asesor1@example.com | DOC101 |
 | Alumno | alumno1@example.com | ALU001 |
 
-Las contraseñas de demostración no se publican en el repositorio. Las cuentas contienen datos ficticios.
+Las contraseñas de acceso se proporcionan por separado y no se publican en el repositorio.
 
-1. Abrir el portal e ingresar el correo o matrícula y la contraseña correspondiente.
-2. Comprobar que aparece el nombre del usuario y el panel de su rol.
-3. Cerrar sesión y repetir con los demás roles.
-4. Probar una contraseña incorrecta y verificar que se rechaza el acceso.
+## Pruebas del sistema
 
-### Bot de Telegram
+Durante el desarrollo se realizaron pruebas funcionales del portal web, el bot de Telegram y la integración con la base de datos.
 
-Abrir el chat privado con @PoliAsesor_bot y enviar:
+El informe E10 reporta los siguientes resultados:
 
-| Comando | Respuesta esperada |
-| --- | --- |
-| `/start` | Mensaje de bienvenida a PoliAsesor. |
-| `/ayuda` | Comandos disponibles y funciones en desarrollo. |
-| `/prueba` | Aviso de comando desconocido. |
+| Módulo | Casos aprobados |
+|---|---|
+| Registro e inicio de sesión | 5/5 |
+| Administrador | 4/4 |
+| Asesor | 6/6 |
+| Alumno | 7/7 |
+| Telegram e integración | 9/9 |
+| Total | 31/31 |
 
-El bot recibe las solicitudes mediante un webhook HTTPS. No requiere que la computadora del equipo esté encendida.
+La documentación incluye también una evaluación preliminar de usabilidad mediante escenarios simulados. Queda pendiente su validación con usuarios reales externos al equipo.
 
-## Tecnologías utilizadas
+## Seguridad
 
-- HTML5 y CSS3 para las interfaces.
-- PHP 8.4 para la autenticación, sesiones y lógica del bot.
-- MariaDB y SQL para el almacenamiento de datos; PDO para la conexión desde PHP.
-- Telegram Bot API para la comunicación con el bot.
-- Alwaysdata para el alojamiento web y la base de datos.
-- Figma para el diseño de interfaces y Git/GitHub para el control de versiones.
+El sistema utiliza contraseñas almacenadas mediante hash, consultas preparadas y validación de roles.
 
-## Estructura del proyecto
+Por seguridad, el archivo `config.php`, las credenciales de la base de datos y el token de Telegram no deben publicarse en el repositorio.
 
-```text
-backend/            Funciones de conexión, seguridad y sesiones (app.php).
-frontend/           Login, panel, cierre de sesión, estilos y endpoint de Telegram.
-bot/                Respuestas a comandos y registro del webhook.
-database/           Script SQL del modelo y datos de prueba.
-docs/               Entregables E1 a E7 y evidencias.
-config.example.php  Plantilla de configuración sin credenciales.
-.gitignore          Exclusión de archivos privados.
-README.md           Información e instrucciones del proyecto.
-```
+## Uso de inteligencia artificial
 
-## Ejecución local (opcional)
-
-Para revisar el código o ejecutar una copia independiente se requiere PHP 8.x de 64 bits con PDO MySQL, sesiones y una instalación de MariaDB. Se puede utilizar el PHP de XAMPP.
-
-1. Clonar el repositorio:
-
-   ```bash
-   git clone https://github.com/MarcoVini13/AsesoriaBotGit.git
-   cd AsesoriaBotGit
-   ```
-
-2. Preparar una base de datos de pruebas propia e importar el [script SQL](./database/Script.sql). Revisar que el nombre de la base de datos del script coincida con el entorno local y quitar las instrucciones de creación o selección de la base si no se tienen los permisos correspondientes. No importar sobre la base de datos del sitio publicado.
-3. Copiar `config.example.php` como `config.php` en la raíz del proyecto y configurar los datos de la base local (`db_host`, `db_port`, `db_name`, `db_user` y `db_password`). Establecer `cookie_secure` en `false` únicamente para pruebas locales por HTTP. El token y el secreto del bot pueden permanecer vacíos si solo se prueba el portal.
-4. Desde la raíz, iniciar el servidor local:
-
-   ```bash
-   php -S 127.0.0.1:8080 -t frontend
-   ```
-
-   En Windows, si PHP no está en el PATH y se cuenta con XAMPP, utilizar `C:\xampp\php\php.exe` en lugar de `php`.
-5. Abrir [http://127.0.0.1:8080](http://127.0.0.1:8080). Para las cuentas locales, utilizar las credenciales de prueba definidas en el script importado. Estas son independientes de las del portal publicado.
-
-Para una instalación independiente del bot se requiere un bot propio de BotFather, un endpoint HTTPS público, PHP con cURL y un secreto de webhook. Se debe adaptar la URL en `bot/webhook.php` antes de registrar el webhook de ese bot. No es necesario registrar otro webhook para probar el bot de la demostración.
-
-## Seguridad y alcance
-
-El login utiliza consultas preparadas, verificación de contraseñas mediante hash y validación del rol en el servidor. `config.php`, las contraseñas reales y el token de Telegram no deben subirse a GitHub. En el alojamiento web únicamente se publica la carpeta `frontend/`.
-
-En este primer avance todavía no están implementadas la vinculación de cuentas, la consulta y publicación de horarios, las reservas, las cancelaciones, los reportes ni las notificaciones. Estas funciones forman parte del alcance de la entrega final.
+Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial como apoyo para la generación y revisión de código, solución de errores, elaboración de documentación, diseño de interfaces y preparación de pruebas.
 
 ## Integrantes
 
-- Almendarez Briones Marco Vinicio
-- Flores Gloria David Alejandro
-- Vargas Moreno Jared Sebastian
-- Sanchez Flores Oscar Paul
+- Almendarez Briones Marco Vinicio 188865
+- Flores Gloria David Alejandro 188882
+- Vargas Moreno Jared Sebastian 188436
+- Sanchez Flores Oscar Paul 189051
+
+## Versión
+
+v1.0 — Entrega final del proyecto integrador.
+
+4 de diciembre de 2026.
+
+Universidad Politécnica de San Luis Potosí.
